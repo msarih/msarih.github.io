@@ -10,6 +10,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://msarih.github.io/">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://msarih.github.io/assets/photo.jpg">
 <meta name="theme-color" content="#0a0e13">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e13'/%3E%3Cpath d='M17 33l10 10 20-22' fill='none' stroke='%233ddc97' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
@@ -86,6 +87,15 @@
             mask-image: radial-gradient(ellipse 70% 80% at 75% 30%, #000 0%, transparent 70%);
   }
   .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; }
+  .portrait { position: relative; width: 112px; height: 112px; margin: 0 0 28px; }
+  .portrait img {
+    width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 50%;
+    border: 2px solid var(--bg); box-shadow: 0 0 0 2px var(--pass), 0 18px 40px -18px rgba(0, 0, 0, .9);
+  }
+  .portrait::after {
+    content: ""; position: absolute; right: 4px; bottom: 4px; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--pass); border: 3px solid var(--bg);
+  }
   .eyebrow {
     font-family: var(--mono); font-size: 13px; letter-spacing: .09em; text-transform: uppercase;
     color: var(--pass); margin: 0 0 18px;
@@ -193,6 +203,7 @@
     background: #fff; object-fit: cover;
   }
   .logo.fit { object-fit: contain; padding: 5px; }
+  .logo.wide { width: auto; object-fit: contain; padding: 7px 10px; }
   .logo.lg { width: 60px; height: 60px; border-radius: 12px; }
   .logo.mono {
     display: grid; place-items: center; background: var(--surface-2);
@@ -238,12 +249,14 @@
     .indent { margin-left: 0; }
     .missions, .mission ul, .grid-3, .grid-2, .links { grid-template-columns: minmax(0, 1fr); }
     .when small { display: inline; margin-left: 8px; }
-    .job-head { align-items: flex-start; }
+    .job-head { align-items: flex-start; flex-wrap: wrap; }
+    .job-head > div:last-child { flex: 1 1 200px; }
   }
   @media (max-width: 520px) {
     body { font-size: 16px; }
     .wrap { padding: 0 18px; }
     .brand span { display: none; }
+    .portrait { width: 92px; height: 92px; margin-bottom: 22px; }
     .lead { font-size: 17px; }
     .report { font-size: 12px; }
     .quote { font-size: 18px; }
@@ -276,6 +289,9 @@
   <div class="hero" id="accueil">
     <div class="wrap">
       <div>
+        <div class="portrait">
+          <img src="assets/photo.jpg" alt="Portrait de Mohamed Sarih" width="112" height="112">
+        </div>
         <p class="eyebrow">Lead QA · Automatisation des tests · IA</p>
         <h1>Mohamed Sarih</h1>
         <p class="lead">Je veille à la qualité des logiciels depuis plus de treize ans. Aujourd'hui <strong>Lead QA chez Trusk</strong>, j'automatise les tests web, mobile et API, et je mets des <strong>agents IA</strong> au cœur de la chaîne de test.</p>
@@ -419,7 +435,7 @@
           <div class="when">2013 — 2015<small>2 ans 3 mois</small></div>
           <div>
             <div class="job-head">
-              <span class="logo mono" aria-hidden="true">O</span>
+              <img class="logo wide" src="assets/logos/assurance-maladie.png" alt="Logo l'Assurance Maladie, ameli.fr" width="252" height="53" loading="lazy">
               <div>
                 <h3>Ingénieur d'études, test et validation</h3>
                 <p class="where">Orkeis · mission pour la CNAM</p>
