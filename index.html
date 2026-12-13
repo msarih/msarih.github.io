@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Sarih — Lead QA, automatisation des tests et IA</title>
+<meta name="description" content="Mohamed Sarih, Lead QA chez Trusk. Plus de treize ans dans le test logiciel : tests manuels, automatisation web, mobile et API, et agents IA au cœur de la chaîne de test.">
+<meta property="og:title" content="Mohamed Sarih — Lead QA, automatisation des tests et IA">
+<meta property="og:description" content="Lead QA chez Trusk. Automatisation des tests web, mobile et API, et agents IA au cœur de la chaîne de test.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://msarih.github.io/">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#0a0e13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e13'/%3E%3Cpath d='M17 33l10 10 20-22' fill='none' stroke='%233ddc97' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0a0e13;
+    --surface: #10161e;
+    --surface-2: #151d27;
+    --line: #1f2a37;
+    --line-strong: #2c3a4b;
+    --text: #e7edf4;
+    --muted: #93a1b3;
+    --dim: #627084;
+    --pass: #3ddc97;
+    --pass-soft: rgba(61, 220, 151, .12);
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    --wrap: 1040px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  ::selection { background: var(--pass); color: #04130c; }
+  :focus-visible { outline: 2px solid var(--pass); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+  /* Barre du haut */
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10, 14, 19, .82);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 60px; }
+  .brand {
+    font-family: var(--mono); font-size: 14px; font-weight: 600;
+    text-decoration: none; letter-spacing: .02em; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .brand i {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--pass);
+    box-shadow: 0 0 0 4px var(--pass-soft);
+  }
+  .nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    font-size: 14px; color: var(--muted); text-decoration: none;
+    padding: 7px 11px; border-radius: 7px; white-space: nowrap;
+    transition: color .15s, background .15s;
+  }
+  .nav a:hover { color: var(--text); background: var(--surface-2); }
+
+  /* Accueil */
+  .hero { padding: 88px 0 80px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    opacity: .35;
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 75% 30%, #000 0%, transparent 70%);
+            mask-image: radial-gradient(ellipse 70% 80% at 75% 30%, #000 0%, transparent 70%);
+  }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 13px; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--pass); margin: 0 0 18px;
+  }
+  h1 {
+    font-size: clamp(44px, 7vw, 76px); line-height: 1.02; letter-spacing: -.035em;
+    font-weight: 700; margin: 0 0 24px; text-wrap: balance;
+  }
+  .lead { font-size: 19px; color: var(--muted); max-width: 33em; margin: 0 0 32px; }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    padding: 11px 18px; border-radius: 9px; border: 1px solid var(--line-strong);
+    transition: border-color .15s, background .15s, transform .15s;
+  }
+  .btn:hover { border-color: var(--muted); background: var(--surface-2); }
+  .btn.primary { background: var(--pass); border-color: var(--pass); color: #04130c; }
+  .btn.primary:hover { background: #5be6ab; border-color: #5be6ab; }
+
+  /* Rapport de test */
+  .report {
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px;
+    font-family: var(--mono); font-size: 13.5px; line-height: 1.75;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8);
+    overflow: hidden;
+  }
+  .report-bar {
+    display: flex; align-items: center; gap: 7px; padding: 11px 14px;
+    border-bottom: 1px solid var(--line); color: var(--dim); font-size: 12px;
+  }
+  .report-bar b { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+  .report-bar span { margin-left: 8px; }
+  .report-body { padding: 18px 20px 20px; margin: 0; overflow-x: auto; }
+  .report-body div { white-space: pre; }
+  .tag-pass { background: var(--pass); color: #04130c; font-weight: 700; padding: 1px 7px; border-radius: 4px; }
+  .ok { color: var(--pass); }
+  .dimmed { color: var(--dim); }
+  .line { opacity: 0; animation: appear .35s ease forwards; }
+  .line:nth-child(1) { animation-delay: .15s; }
+  .line:nth-child(2) { animation-delay: .45s; }
+  .line:nth-child(3) { animation-delay: .65s; }
+  .line:nth-child(4) { animation-delay: .85s; }
+  .line:nth-child(5) { animation-delay: 1.05s; }
+  .line:nth-child(6) { animation-delay: 1.25s; }
+  .line:nth-child(7) { animation-delay: 1.45s; }
+  .line:nth-child(8) { animation-delay: 1.75s; }
+  .line:nth-child(9) { animation-delay: 1.95s; }
+  @keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* Sections */
+  section { padding: 84px 0; border-bottom: 1px solid var(--line); }
+  .sec-head { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; margin-bottom: 44px; align-items: baseline; }
+  .sec-label { font-family: var(--mono); font-size: 13px; color: var(--dim); letter-spacing: .06em; text-transform: uppercase; }
+  .sec-label em { font-style: normal; color: var(--pass); }
+  h2 { font-size: clamp(28px, 3.6vw, 38px); line-height: 1.15; letter-spacing: -.025em; font-weight: 700; margin: 0; text-wrap: balance; }
+  .sec-intro { color: var(--muted); max-width: 40em; margin: 16px 0 0; }
+  .indent { margin-left: 240px; }
+
+  /* Trusk */
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin: 18px 0 0; }
+  .meta span::before { content: "› "; color: var(--pass); }
+  .missions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .mission { background: var(--surface); padding: 26px 26px 28px; }
+  .mission.wide { grid-column: 1 / -1; background: linear-gradient(120deg, rgba(61, 220, 151, .09), transparent 55%), var(--surface); }
+  .mission h3 { font-size: 18px; letter-spacing: -.01em; margin: 0 0 8px; display: flex; align-items: baseline; gap: 10px; }
+  .mission h3::before { content: "✓"; color: var(--pass); font-family: var(--mono); font-size: 15px; }
+  .mission p { margin: 0; color: var(--muted); font-size: 16px; }
+  .mission ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
+  .mission li { color: var(--muted); font-size: 15.5px; padding-left: 18px; position: relative; }
+  .mission li::before { content: ""; position: absolute; left: 0; top: .68em; width: 8px; height: 1px; background: var(--pass); }
+  .quote {
+    margin: 36px 0 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--pass);
+    font-size: 20px; line-height: 1.5; color: var(--text); max-width: 34em; letter-spacing: -.01em;
+  }
+
+  /* Étiquettes */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .tags li {
+    font-family: var(--mono); font-size: 13px; color: var(--muted);
+    padding: 5px 11px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface);
+  }
+  .stack-title { font-family: var(--mono); font-size: 13px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; margin: 36px 0 14px; }
+
+  /* Parcours */
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .job { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; padding: 30px 0; border-top: 1px solid var(--line); }
+  .job:first-child { border-top: 0; padding-top: 0; }
+  .job:last-child { padding-bottom: 0; }
+  .when { font-family: var(--mono); font-size: 13.5px; color: var(--muted); padding-top: 5px; }
+  .when small { display: block; color: var(--dim); font-size: 12.5px; margin-top: 4px; }
+  .job h3 { font-size: 20px; letter-spacing: -.015em; margin: 0 0 4px; }
+  .job .where { color: var(--pass); font-size: 15.5px; margin: 0 0 12px; }
+  .job p { color: var(--muted); margin: 0 0 12px; max-width: 42em; font-size: 16px; }
+  .job ul.points { margin: 0 0 14px; padding: 0; list-style: none; max-width: 42em; }
+  .job ul.points li { color: var(--muted); font-size: 16px; padding-left: 18px; position: relative; margin-bottom: 4px; }
+  .job ul.points li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 1px; background: var(--line-strong); }
+  .job ul.points b { color: var(--text); font-weight: 600; }
+
+  /* Grilles */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .card h3 { font-size: 16px; margin: 0 0 14px; letter-spacing: -.005em; }
+  .card p { color: var(--muted); font-size: 15.5px; margin: 0; }
+  .card .kicker { font-family: var(--mono); font-size: 12.5px; color: var(--pass); margin: 0 0 8px; letter-spacing: .04em; }
+  .card .sub { color: var(--muted); font-size: 15px; margin: 2px 0 0; }
+
+  /* Contact */
+  .contact { border-bottom: 0; padding-bottom: 96px; }
+  .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .link {
+    display: block; text-decoration: none; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px;
+    transition: border-color .15s, transform .15s;
+  }
+  .link:hover { border-color: var(--pass); transform: translateY(-2px); }
+  .link span { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .link strong { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--dim); font-family: var(--mono); font-size: 12.5px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 880px) {
+    .hero { padding: 56px 0 56px; }
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    section { padding: 60px 0; }
+    .sec-head, .job { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .sec-head { margin-bottom: 32px; }
+    .indent { margin-left: 0; }
+    .missions, .mission ul, .grid-3, .grid-2, .links { grid-template-columns: minmax(0, 1fr); }
+    .when small { display: inline; margin-left: 8px; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 18px; }
+    .brand span { display: none; }
+    .lead { font-size: 17px; }
+    .report { font-size: 12px; }
+    .quote { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .line { animation: none; opacity: 1; }
+    .link, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#accueil"><i></i><span>mohamed.sarih</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#trusk">Trusk</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#formation">Formation</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="hero" id="accueil">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Lead QA · Automatisation des tests · IA</p>
+        <h1>Mohamed Sarih</h1>
+        <p class="lead">Je veille à la qualité des logiciels depuis plus de treize ans. Aujourd'hui <strong>Lead QA chez Trusk</strong>, j'automatise les tests web, mobile et API, et je mets des <strong>agents IA</strong> au cœur de la chaîne de test.</p>
+        <div class="actions">
+          <a class="btn primary" href="#trusk">Mon travail chez Trusk</a>
+          <a class="btn" href="#contact">Me contacter</a>
+        </div>
+      </div>
+
+      <div class="report" aria-hidden="true">
+        <div class="report-bar"><b></b><b></b><b></b><span>parcours.spec.ts</span></div>
+        <div class="report-body">
+          <div class="line"><span class="tag-pass">PASS</span>  parcours/mohamed-sarih.spec.ts</div>
+          <div class="line"> </div>
+          <div class="line">  <span class="ok">✓</span> tests manuels et exploratoires</div>
+          <div class="line">  <span class="ok">✓</span> automatisation web, mobile et API</div>
+          <div class="line">  <span class="ok">✓</span> gestion et triage des bugs</div>
+          <div class="line">  <span class="ok">✓</span> agents IA dans la chaîne de test</div>
+          <div class="line">  <span class="ok">✓</span> amélioration continue des process QA</div>
+          <div class="line"> </div>
+          <div class="line"><span class="dimmed">Suites :</span> <span class="ok">5 réussies</span><span class="dimmed">, 5 au total</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="trusk">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label"><em>01</em> — Aujourd'hui</div>
+        <div>
+          <h2>Lead QA chez Trusk</h2>
+          <div class="meta">
+            <span>Depuis octobre 2022</span>
+            <span>Transport et logistique</span>
+            <span>Web, mobile, API</span>
+          </div>
+          <p class="sec-intro">Trusk organise la livraison et le transport de marchandises pour les professionnels. Je veille à la qualité de la plateforme de bout en bout : du back-office aux applications mobiles des chauffeurs, en passant par les API et les flux logistiques.</p>
+        </div>
+      </div>
+
+      <div class="indent">
+        <div class="missions">
+          <div class="mission wide">
+            <h3>L'IA au cœur des tests</h3>
+            <p>C'est le chantier qui transforme notre façon de tester. J'intègre des agents IA dans notre framework d'automatisation et dans le traitement des bugs, pour que l'équipe passe son temps sur ce qui demande du jugement.</p>
+            <ul>
+              <li>Écriture et maintenance des tests automatisés</li>
+              <li>Investigation des échecs et des tests instables</li>
+              <li>Triage et qualification des bugs remontés</li>
+              <li>Recherche de la cause dans les logs et les déploiements</li>
+              <li>Relecture automatique des changements de tests</li>
+              <li>Mémoire des bugs résolus, réutilisée à chaque analyse</li>
+            </ul>
+          </div>
+          <div class="mission">
+            <h3>Automatisation des tests</h3>
+            <p>J'industrialise les parcours critiques du back-office, des applications Android et iOS et des API, pour sécuriser chaque mise en production et voir les régressions au plus tôt.</p>
+          </div>
+          <div class="mission">
+            <h3>Tests manuels et exploratoires</h3>
+            <p>Je valide les nouvelles fonctionnalités et j'anticipe les cas limites, pour une expérience fluide côté clients comme côté équipes terrain.</p>
+          </div>
+          <div class="mission">
+            <h3>Gestion des bugs</h3>
+            <p>Je détecte, qualifie et priorise les anomalies, puis j'en suis la résolution avec les équipes produit et tech, jusqu'à la confirmation en production.</p>
+          </div>
+          <div class="mission">
+            <h3>Amélioration continue</h3>
+            <p>Je fiabilise les process QA, j'outille l'équipe et je réduis le temps entre un bug signalé et sa correction. Les tests tournent dans l'intégration continue et rendent un rapport lisible par tous.</p>
+          </div>
+        </div>
+
+        <p class="quote">La qualité n'est pas une étape finale. C'est un travail d'équipe et un levier de confiance à chaque livraison, aujourd'hui démultiplié par l'IA.</p>
+
+        <p class="stack-title">Outils du quotidien</p>
+        <ul class="tags">
+          <li>TypeScript</li><li>WebdriverIO</li><li>Jest</li><li>Cucumber</li><li>Appium</li><li>Postman</li>
+          <li>Allure</li><li>TestRail</li><li>GitHub Actions</li><li>Docker</li><li>Kubernetes</li><li>Argo Workflows</li>
+          <li>Datadog</li><li>Grafana</li><li>Linear</li><li>Claude · agents IA</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label"><em>02</em> — Parcours</div>
+        <div>
+          <h2>Avant Trusk</h2>
+          <p class="sec-intro">Près de dix ans de test et d'automatisation en société de services, dans le transport, l'assurance, la protection sociale et l'industrie.</p>
+        </div>
+      </div>
+
+      <ol class="timeline">
+        <li class="job">
+          <div class="when">2020 — 2022<small>2 ans 7 mois</small></div>
+          <div>
+            <h3>Ingénieur automatisation QA</h3>
+            <p class="where">Valeuriad · mission pour le groupe La Poste</p>
+            <p>Au sein d'une équipe chargée de préparer et configurer à grande échelle les terminaux mobiles du groupe.</p>
+            <ul class="points">
+              <li>Tests de non-régression automatisés avec Selenium WebDriver et Cucumber (BDD)</li>
+              <li>Scripts de configuration automatique des terminaux Android (ADB, UI Automator)</li>
+              <li>Intégration et déploiement du portail de l'équipe : images Docker, Jenkins, OpenShift</li>
+              <li>Suivi et correction des anomalies remontées par la production</li>
+            </ul>
+            <ul class="tags"><li>Selenium</li><li>Cucumber</li><li>ADB</li><li>UI Automator</li><li>Docker</li><li>OpenShift</li><li>Jenkins</li><li>GitLab</li></ul>
+          </div>
+        </li>
+
+        <li class="job">
+          <div class="when">2015 — 2020<small>4 ans 4 mois</small></div>
+          <div>
+            <h3>Ingénieur test et validation logiciel</h3>
+            <p class="where">Open · Nantes</p>
+            <ul class="points">
+              <li><b>Comutitres</b> — analyse des spécifications, conception et exécution des tests de plusieurs applications, suivi des anomalies</li>
+              <li><b>Allianz</b> — automatisation de cas de test manuels d'une application web avec HP UFT, intégrés au référentiel HP ALM</li>
+              <li><b>IBP</b> — étude d'une stratégie d'automatisation avec Selenium WebDriver et Selenium Grid, sur plusieurs navigateurs et machines</li>
+            </ul>
+            <ul class="tags"><li>HP UFT</li><li>HP ALM</li><li>Selenium Grid</li><li>Java</li><li>VBA</li><li>Mantis</li></ul>
+          </div>
+        </li>
+
+        <li class="job">
+          <div class="when">2013 — 2015<small>2 ans 3 mois</small></div>
+          <div>
+            <h3>Ingénieur d'études, test et validation</h3>
+            <p class="where">Orkeis · mission pour la CNAM</p>
+            <p>Test et validation du portail ameli.fr, des applications mobiles ameli (Android et iOS), des outils de relation client et des bornes multi-services.</p>
+            <ul class="points">
+              <li>Scripts de test en Java avec Selenium WebDriver, lancés par des jobs Jenkins</li>
+              <li>Campagnes de test manuelles et automatiques, tests de non-régression</li>
+              <li>Bouchons de services web avec SoapUI, support fonctionnel aux autres équipes</li>
+            </ul>
+            <ul class="tags"><li>Selenium WebDriver</li><li>Java</li><li>Jenkins</li><li>Maven</li><li>SoapUI</li><li>HP Quality Center</li></ul>
+          </div>
+        </li>
+
+        <li class="job">
+          <div class="when">2010 — 2012<small>Débuts</small></div>
+          <div>
+            <h3>Premières expériences</h3>
+            <p class="where">Manitou · Océ · Shipping Line</p>
+            <ul class="points">
+              <li><b>Manitou</b> — stage de test et validation : comparaison des outils de non-régression du marché, mise en place de l'outil retenu, plan de test et automatisation</li>
+              <li><b>Océ</b> — analyste programmeur : application d'aide à l'estimation des tâches d'un projet</li>
+              <li><b>Shipping Line</b> — stage de développement : mise en place d'un système d'information avec OpenERP</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="competences">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label"><em>03</em> — Compétences</div>
+        <div>
+          <h2>Ce que je sais faire</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Stratégie et process de test</h3>
+          <ul class="tags">
+            <li>Stratégie de test</li><li>Plans de test</li><li>Tests exploratoires</li><li>Non-régression</li>
+            <li>Smoke tests</li><li>BDD</li><li>Agile · Scrum</li><li>Gestion des anomalies</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Automatisation</h3>
+          <ul class="tags">
+            <li>TypeScript</li><li>JavaScript</li><li>Java</li><li>WebdriverIO</li><li>Selenium</li><li>Appium</li>
+            <li>Jest</li><li>Cucumber</li><li>Tests d'API</li><li>Page Object Model</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>IA appliquée à la QA</h3>
+          <ul class="tags">
+            <li>Agents IA</li><li>Claude</li><li>Génération de tests</li><li>Analyse des échecs</li>
+            <li>Triage des bugs</li><li>Relecture assistée</li><li>Orchestration d'agents</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Intégration et déploiement continus</h3>
+          <ul class="tags">
+            <li>GitHub Actions</li><li>Jenkins</li><li>Docker</li><li>Kubernetes</li><li>Argo Workflows</li><li>OpenShift</li><li>Git</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Observabilité et données</h3>
+          <ul class="tags">
+            <li>Datadog</li><li>Grafana</li><li>Lecture de logs</li><li>SQL</li><li>PostgreSQL</li><li>MySQL</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Suivi et pilotage</h3>
+          <ul class="tags">
+            <li>Linear</li><li>TestRail</li><li>Allure</li><li>HP ALM</li><li>Rapports de test</li><li>Animation d'équipe</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formation">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label"><em>04</em> — Formation</div>
+        <div>
+          <h2>Formation et langues</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <p class="kicker">2011 — 2012</p>
+          <h3 style="margin-bottom:4px">Master 2, qualité et sûreté de fonctionnement logicielle</h3>
+          <p class="sub">ISTIA, Angers</p>
+        </div>
+        <div class="card">
+          <p class="kicker">2007 — 2010</p>
+          <h3 style="margin-bottom:4px">Master, qualité logicielle et développement informatique</h3>
+          <p class="sub">Faculté des sciences de Casablanca</p>
+        </div>
+        <div class="card">
+          <p class="kicker">Langues</p>
+          <h3 style="margin-bottom:4px">Français, arabe, anglais</h3>
+          <p class="sub">Français et arabe : langues maternelles. Anglais : professionnel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label"><em>05</em> — À côté</div>
+        <div>
+          <h2>Projets personnels</h2>
+          <p class="sec-intro">Sur mon temps libre, je prolonge ce que je fais au travail : faire produire du logiciel par des agents IA, et garder la main sur la qualité.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <p class="kicker">Three.js · TypeScript</p>
+          <h3 style="margin-bottom:8px">Jeux 3D dans le navigateur</h3>
+          <p>Un jeu de construction en blocs et un jeu d'aventure familial. J'écris les spécifications et les contrôles, des agents IA écrivent le code, je valide chaque démo.</p>
+        </div>
+        <div class="card">
+          <p class="kicker">React · Kotlin</p>
+          <h3 style="margin-bottom:8px">Applications éducatives pour la famille</h3>
+          <p>Des applications de révision et d'apprentissage, sur le web et sur Android, pensées pour un usage en famille.</p>
+        </div>
+        <div class="card">
+          <p class="kicker">Docker · Kubernetes · GitOps</p>
+          <h3 style="margin-bottom:8px">Parcours DevOps</h3>
+          <p>Une application de vote en temps réel, menée de la conteneurisation au déploiement continu et à l'observabilité.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label"><em>06</em> — Contact</div>
+        <div>
+          <h2>Parlons qualité, automatisation et IA</h2>
+        </div>
+      </div>
+
+      <div class="links">
+        <a class="link" href="https://www.linkedin.com/in/mohamed-sarih-9065b943/" target="_blank" rel="noopener">
+          <span>LinkedIn</span><strong>Mohamed Sarih</strong>
+        </a>
+        <a class="link" href="https://github.com/msarih" target="_blank" rel="noopener">
+          <span>GitHub</span><strong>github.com/msarih</strong>
+        </a>
+        <a class="link" id="mail" href="#contact">
+          <span>Email</span><strong id="mail-text">mohammedsarih [at] gmail.com</strong>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Mohamed Sarih</span>
+    <span>Hébergé sur GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  // L'adresse est assemblée ici pour ne pas apparaître telle quelle dans le code de la page.
+  (function () {
+    var user = "mohammedsarih", host = "gmail.com", address = user + "@" + host;
+    var link = document.getElementById("mail");
+    link.href = "mailto:" + address;
+    document.getElementById("mail-text").textContent = address;
+    document.getElementById("year").textContent = new Date().getFullYear();
+  })();
+</script>
+
+</body>
+</html>
