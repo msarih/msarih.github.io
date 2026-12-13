@@ -186,6 +186,25 @@
   .job ul.points li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 1px; background: var(--line-strong); }
   .job ul.points b { color: var(--text); font-weight: 600; }
 
+  /* Logos */
+  .logo {
+    width: 48px; height: 48px; flex: none; display: block;
+    border-radius: 10px; border: 1px solid var(--line-strong);
+    background: #fff; object-fit: cover;
+  }
+  .logo.fit { object-fit: contain; padding: 5px; }
+  .logo.lg { width: 60px; height: 60px; border-radius: 12px; }
+  .logo.mono {
+    display: grid; place-items: center; background: var(--surface-2);
+    color: var(--muted); font-family: var(--mono); font-weight: 700; font-size: 19px;
+  }
+  .logos { display: flex; gap: 6px; flex: none; }
+  .title-row { display: flex; align-items: center; gap: 18px; }
+  .job-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .job-head h3 { margin: 0 0 2px; }
+  .job .job-head .where { margin: 0; }
+  .card-head { display: flex; align-items: flex-start; gap: 14px; }
+
   /* Grilles */
   .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -219,6 +238,7 @@
     .indent { margin-left: 0; }
     .missions, .mission ul, .grid-3, .grid-2, .links { grid-template-columns: minmax(0, 1fr); }
     .when small { display: inline; margin-left: 8px; }
+    .job-head { align-items: flex-start; }
   }
   @media (max-width: 520px) {
     body { font-size: 16px; }
@@ -287,7 +307,10 @@
       <div class="sec-head">
         <div class="sec-label"><em>01</em> — Aujourd'hui</div>
         <div>
-          <h2>Lead QA chez Trusk</h2>
+          <div class="title-row">
+            <img class="logo lg" src="assets/logos/trusk.jpg" alt="Logo Trusk" width="60" height="60">
+            <h2>Lead QA chez Trusk</h2>
+          </div>
           <div class="meta">
             <span>Depuis octobre 2022</span>
             <span>Transport et logistique</span>
@@ -355,8 +378,13 @@
         <li class="job">
           <div class="when">2020 — 2022<small>2 ans 7 mois</small></div>
           <div>
-            <h3>Ingénieur automatisation QA</h3>
-            <p class="where">Valeuriad · mission pour le groupe La Poste</p>
+            <div class="job-head">
+              <img class="logo" src="assets/logos/valeuriad.jpg" alt="Logo Valeuriad" width="48" height="48" loading="lazy">
+              <div>
+                <h3>Ingénieur automatisation QA</h3>
+                <p class="where">Valeuriad · mission pour le groupe La Poste</p>
+              </div>
+            </div>
             <p>Au sein d'une équipe chargée de préparer et configurer à grande échelle les terminaux mobiles du groupe.</p>
             <ul class="points">
               <li>Tests de non-régression automatisés avec Selenium WebDriver et Cucumber (BDD)</li>
@@ -371,8 +399,13 @@
         <li class="job">
           <div class="when">2015 — 2020<small>4 ans 4 mois</small></div>
           <div>
-            <h3>Ingénieur test et validation logiciel</h3>
-            <p class="where">Open · Nantes</p>
+            <div class="job-head">
+              <img class="logo" src="assets/logos/open.jpg" alt="Logo Open" width="48" height="48" loading="lazy">
+              <div>
+                <h3>Ingénieur test et validation logiciel</h3>
+                <p class="where">Open · Nantes</p>
+              </div>
+            </div>
             <ul class="points">
               <li><b>Comutitres</b> — analyse des spécifications, conception et exécution des tests de plusieurs applications, suivi des anomalies</li>
               <li><b>Allianz</b> — automatisation de cas de test manuels d'une application web avec HP UFT, intégrés au référentiel HP ALM</li>
@@ -385,8 +418,13 @@
         <li class="job">
           <div class="when">2013 — 2015<small>2 ans 3 mois</small></div>
           <div>
-            <h3>Ingénieur d'études, test et validation</h3>
-            <p class="where">Orkeis · mission pour la CNAM</p>
+            <div class="job-head">
+              <span class="logo mono" aria-hidden="true">O</span>
+              <div>
+                <h3>Ingénieur d'études, test et validation</h3>
+                <p class="where">Orkeis · mission pour la CNAM</p>
+              </div>
+            </div>
             <p>Test et validation du portail ameli.fr, des applications mobiles ameli (Android et iOS), des outils de relation client et des bornes multi-services.</p>
             <ul class="points">
               <li>Scripts de test en Java avec Selenium WebDriver, lancés par des jobs Jenkins</li>
@@ -400,8 +438,13 @@
         <li class="job">
           <div class="when">2010 — 2012<small>Débuts</small></div>
           <div>
-            <h3>Premières expériences</h3>
-            <p class="where">Manitou · Océ · Shipping Line</p>
+            <div class="job-head">
+              <div class="logos"><img class="logo" src="assets/logos/manitou.jpg" alt="Logo Manitou" width="48" height="48" loading="lazy"><img class="logo fit" src="assets/logos/oce.svg" alt="Logo Océ" width="48" height="48" loading="lazy"></div>
+              <div>
+                <h3>Premières expériences</h3>
+                <p class="where">Manitou · Océ · Shipping Line</p>
+              </div>
+            </div>
             <ul class="points">
               <li><b>Manitou</b> — stage de test et validation : comparaison des outils de non-régression du marché, mise en place de l'outil retenu, plan de test et automatisation</li>
               <li><b>Océ</b> — analyste programmeur : application d'aide à l'estimation des tâches d'un projet</li>
@@ -477,9 +520,14 @@
 
       <div class="grid-2">
         <div class="card">
-          <p class="kicker">Certification</p>
-          <h3 style="margin-bottom:4px">ISTQB Certified Tester, Foundation Level</h3>
-          <p class="sub">Certification internationale de référence du test logiciel (CTFL).</p>
+          <div class="card-head">
+            <img class="logo" src="assets/logos/cftl-istqb.jpg" alt="Logo CFTL, Comité français des tests logiciels" width="48" height="48" loading="lazy">
+            <div>
+              <p class="kicker">Certification · avril 2017</p>
+              <h3 style="margin-bottom:4px">ISTQB Certified Tester, Foundation Level</h3>
+              <p class="sub">Délivrée par le CFTL, Comité français des tests logiciels.</p>
+            </div>
+          </div>
         </div>
         <div class="card">
           <p class="kicker">2011 — 2012</p>
